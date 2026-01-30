@@ -449,7 +449,7 @@ elif selection == "🔮 Simulateur & Prédiction":
     </style>
     """, unsafe_allow_html=True)
     
-    type_pred = st.radio("Mode d'utilisation :", ["Simulation Manuelle (Patient Unique)", "Chargement de Fichier (Analyse en masse)"])
+    type_pred = st.radio("Mode d'utilisation : Étude faites sur des patients de 40-90 ans", ["Simulation Manuelle (Patient Unique)", "Chargement de Fichier (Analyse en masse)"])
     
     if type_pred == "Simulation Manuelle (Patient Unique)":
         st.info("Remplissez les paramètres cliniques ci-dessous.")
@@ -458,7 +458,7 @@ elif selection == "🔮 Simulateur & Prédiction":
             st.markdown("#### 📝 Dossier Patient")
             c1, c2, c3 = st.columns(3)
             with c1:
-                age = st.number_input("Âge", min_value=18, max_value=100, value=60)
+                age = st.number_input("Âge", min_value=40, max_value=90, value=60)
                 anaemia = st.selectbox("Anémie", [0, 1], format_func=lambda x: "Oui" if x==1 else "Non")
                 creatinine = st.number_input("Créatinine CPK", value=582)
                 diabetes = st.selectbox("Diabète", [0, 1], format_func=lambda x: "Oui" if x==1 else "Non")
